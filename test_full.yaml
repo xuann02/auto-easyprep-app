@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+---
+- runFlow:
+    file: tests/onboarding.yaml
+    env:
+      appId: ${APP_ID}
+
+- runFlow:
+    file: tests/passing.yaml
+    env:
+      appId: ${APP_ID}
+
+- runFlow:
+    file: tests/study.yaml
+    env:
+      appId: ${APP_ID}
+
+- runFlow:
+    file: tests/tests_module.yaml
+    env:
+      appId: ${APP_ID}
+
+- runFlow:
+    file: tests/progress.yaml
+    env:
+      appId: ${APP_ID}
+
+- runFlow: 
+    file: tests/arena.yaml
+    env:
+      appId: ${APP_ID}
+
+- runFlow: 
+    file: tests/token.yaml
+    env:
+      appId: ${APP_ID}

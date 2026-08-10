@@ -1,0 +1,136 @@
+appId: ${appId}
+---
+# 1. Daily Challenge
+- tapOn:
+    id: "home-study-tab-btn"
+# 1.1 Game Daily 1
+- assertVisible:
+    id: "daily-btn"
+- tapOn:
+    id: "daily-btn"
+- runFlow: ../subflows/game_engine.yaml
+- assertVisible: "Confirm"
+- assertVisible:
+    text: "Dismiss"
+- tapOn:
+    text: "Dismiss"
+- assertVisible:
+    id: "submit-btn"
+- tapOn:
+    id: "submit-btn"
+- tapOn: "Confirm"
+- assertVisible:
+    id: "tryAgain-btn"
+- tapOn:
+    id: "back-btn"
+- runFlow: resume_paywall.yaml
+
+# 1.2 Game Daily 2 (Try Again)
+- tapOn:
+    id: "daily-btn"
+- tapOn:
+    id: "tryAgain-btn"
+- runFlow: ../subflows/game_engine2.yaml
+- repeat:
+    times: 3
+    commands:
+        - tapOn:
+            id: "previous-btn"
+
+- assertVisible:
+    id: "submit-btn"
+- tapOn:
+    id: "submit-btn"
+- tapOn: "Confirm"
+- assertVisible:
+    id: "tryAgain-btn"
+- tapOn:
+    id: "back-btn"
+
+
+
+# 2.Study
+- tapOn:
+    id: "topic_0"
+
+# 2.1 Check Theory
+- assertVisible: "Theory"
+- tapOn: "Theory"
+- assertVisible: "Mentora\nMentora Information"
+- tapOn:
+    id: "close-btn"
+
+# vào màn game core
+- tapOn:
+    id: "core-unlock-btn"
+
+# 2.2 Check audio
+- assertVisible:
+    id: "iconAudio-btn"
+- tapOn:
+    id: "iconAudio-btn"
+- tapOn:
+    id: "close-btn"
+
+# 2.3 Check icon Mentora
+- assertVisible:
+    id: "iconMentora-btn"
+- tapOn:
+    id: "iconMentora-btn"
+- tapOn:
+    id: "close-btn"
+
+
+# 2.3 Game 1
+- runFlow: ../subflows/game_correct.yaml
+- runFlow: closeBadges.yaml
+- assertVisible:
+    id: "continue-btn"
+- assertVisible:
+    id: "tryAgain-btn"
+
+# 2.4 Game 2(try again)
+- tapOn:
+    id: "tryAgain-btn"
+- assertVisible: "Confirm"
+- assertVisible:
+    text: "Dismiss"
+    index: 1
+- tapOn:
+    text: "Dismiss"
+    index: 1
+- tapOn:
+    id: "tryAgain-btn"
+- tapOn: "Confirm"
+- runFlow: closeBadges.yaml
+- runFlow: ../subflows/game_correct.yaml
+- assertVisible:
+    id: "continue-btn"
+- assertVisible:
+    id: "tryAgain-btn"
+
+
+# 2.5 Limit core
+- tapOn:
+    id: "continue-btn"
+- repeat:
+    while:
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+        - tapOn:
+            id: "close-btn"
+
+- repeat:
+    while:
+        notVisible:
+            text: "Pass For The First Time With"
+    commands:
+        - runFlow: ../subflows/game_correct.yaml
+        - tapOn:
+            id: "back-btn"
+        - tapOn:
+            id: "back-btn"
+
+
+

@@ -1,0 +1,101 @@
+appId: ${appId}
+---
+- tapOn:
+    id: "home-study-tab-btn"
+
+- assertVisible:
+    id: "passingImprove-btn"
+- tapOn:
+    id: "passingImprove-btn"
+
+# 1.Passing All Topic
+- tapOn:
+    id: "improveAllTopic-btn"
+
+- repeat:
+    while:
+        notVisible:
+            text: "Pass For The First Time With"
+    commands:
+        - tapOn: "10"
+        - tapOn: "Start"
+        - runFlow: ../subflows/game_engine2.yaml
+        - assertVisible:
+            id: "submit-btn"
+        - tapOn:
+            id: "submit-btn"
+        - tapOn: "Confirm"
+        - assertVisible:
+            id: "continue-btn"
+        - tapOn:
+            id: "continue-btn"
+        - assertVisible: "How Many Questions Do You Want?"
+        - tapOn: "Cancel"
+        - tapOn:
+            id: "back-btn"
+
+
+- repeat:
+    while:
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+        - tapOn:
+            id: "close-btn"
+
+# 2.Passing Topic
+- assertVisible: "Passing Probability By Topics"
+- tapOn:
+    id: "improveTopic_0-btn"
+
+- repeat:
+    while:
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+        - tapOn:
+            id: "close-btn"
+
+
+# 3.Passing Subtopic
+- repeat:
+    times: 1
+    while:
+        visible: 
+            id: passingTopic_0-btn
+    commands:
+        - tapOn:
+            id: passingTopic_0-btn
+        - assertVisible: "Passing Probability By Sub-topics"
+        - tapOn:
+            id: "improveSubtopic_0-btn"
+        - repeat:
+            while:
+                notVisible:
+                    text: "Pass For The First Time With"
+            commands:
+                - tapOn:
+                    id: "close-btn"
+        - repeat:
+            while:
+                visible:
+                    text: "Pass For The First Time With"
+            commands:
+                - tapOn:
+                    id: "close-btn"
+        
+        # back ve man home Study
+        - tapOn:
+            id: "back-btn"
+
+- repeat:
+    times: 1
+    while:
+        notVisible: 
+            id: passingTopic_0-btn
+    commands:
+        - assertVisible: "Passing Probability By Topics"     
+        - tapOn:
+            id: "back-btn"
+
+

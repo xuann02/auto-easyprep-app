@@ -1,0 +1,5 @@
+appId: ${appId}
+---
+- tapOn:
+    id: "close-btn"
+    optional: true

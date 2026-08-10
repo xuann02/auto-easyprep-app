@@ -1,0 +1,11 @@
+appId: ${appId}
+---
+- tapOn:
+    id: "home-study-tab-btn"
+- assertVisible:
+    id: "iconToken-btn"
+- tapOn:
+    id: "iconToken-btn"
+- assertVisible: "My Tokens"
+- tapOn:
+    id: "back-btn"

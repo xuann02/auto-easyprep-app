@@ -1,0 +1,36 @@
+appId: ${appId}
+---
+- tapOn:
+    id: "startNow-btn"
+
+- evalScript: ${output.choice = Math.floor(Math.random() * 2)} 
+ 
+- runFlow:
+    when:
+      true: ${output.choice == 0}
+    commands:
+        - tapOn:
+            id: "next-btn"
+        # - tapOn:
+        #     id: "startDia-btn"
+        - tapOn:
+            id: "notNow-btn"
+        - tapOn: "Skip"
+        - tapOn:
+            id: "next-btn"
+        - tapOn:
+            id: startLearning-btn
+
+- runFlow:
+    when: 
+        true: ${output.choice == 1}
+    commands:
+        - tapOn:
+            id: "dontKnow-btn"
+        # - tapOn:
+        #     id: "startDia-btn"
+        - tapOn:
+            id: "notNow-btn"
+        - tapOn: "Skip"
+        - tapOn:
+            id: "notNow-btn"

@@ -1,0 +1,242 @@
+appId: ${appId}
+---
+# tab Tests
+- tapOn:
+    id: "home-test-tab-btn"
+
+# 1.Diagnostic
+- assertVisible: "Diagnostic Test"
+# 1.1 Game 1
+- tapOn:
+    id: "start-btn"
+- runFlow: ../subflows/game_dia.yaml
+# back lại để check button Continue
+- tapOn:
+    id: "back-btn"
+- assertVisible:
+    id: "continue-btn"
+- tapOn:
+    id: "continue-btn"
+- runFlow: ../subflows/game_dia.yaml
+- assertVisible:
+    id: "submit-btn"
+- tapOn:
+    id: "submit-btn"
+- tapOn:
+    text: "Dismiss"
+    index: 1
+- tapOn:
+    id: "submit-btn"
+- tapOn: "Confirm"
+# check màn kết quả
+- runFlow: closeBadges.yaml
+# back lại check button Result 
+- tapOn:
+    id: "back-btn"
+- runFlow: ratting_app.yaml
+# vào lại màn kết quả check button Try Again
+- tapOn:
+    id: "viewResult-btn"
+
+# 1.2 Game 2
+- tapOn:
+    id: "tryAgain-btn"
+- repeat:
+    while: 
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+      - tapOn:
+          id: "close-btn"
+      - tapOn:
+          id: back-btn
+      - tapOn:
+          id: back-btn
+
+- repeat:
+      while: 
+        notVisible:
+            text: "Pass For The First Time With"
+      commands:
+        - runFlow: ../subflows/game_dia.yaml
+        - assertVisible:
+            id: "submit-btn"
+        - tapOn:
+            id: "submit-btn"
+        - tapOn: "Confirm"
+        - tapOn:
+            id: back-btn
+
+
+# 2.Practice
+- assertVisible: "Practice Tests"
+- tapOn:
+    id: "seeAll-btn"
+- repeat:
+    while:
+        visible:
+            id: practice-topic-0
+    commands:
+        - tapOn:
+            id: practice-topic-item-0
+# vào màn practice 1 
+- tapOn:
+    id: practice-topic-item-0
+#  Màn game 
+- runFlow: ../subflows/game_engine2.yaml
+# back ra 
+- tapOn:
+    id: "back-btn"
+# vào lại màn game
+- tapOn:
+    id: practice-topic-item-0
+- runFlow: ../subflows/game_engine2.yaml
+- assertVisible:
+    id: "submit-btn"
+- tapOn:
+    id: "submit-btn"
+- tapOn: "Confirm"
+# check màn kết quả
+- assertVisible:
+    id: "tryAgain-btn"
+# Try again để làm lại
+- tapOn:
+    id: "tryAgain-btn"
+- runFlow: ../subflows/game_engine2.yaml
+- assertVisible:
+    id: "submit-btn"
+- tapOn:
+    id: "submit-btn"
+- tapOn: "Confirm"
+#  back về màn practice
+- tapOn:
+    id: "back-btn"
+# vào màn practice 2 để check limit
+# k phải app nào cũng có practice 2
+- repeat:
+    while: 
+        visible:       
+            id: practice-topic-item-1
+    commands:
+      - tapOn:
+          id: practice-topic-item-1
+      # vào màn game
+      - repeat:
+          while: 
+            visible:
+                text: "Pass For The First Time With"
+          commands:
+              - tapOn:
+                  id: "close-btn"
+              - tapOn:
+                  id: back-btn
+
+      - repeat:
+          while: 
+            notVisible:
+                text: "Pass For The First Time With"
+          commands:
+            - runFlow: ../subflows/game_engine2.yaml
+            - assertVisible:
+                id: "submit-btn"
+            - tapOn:
+                id: "submit-btn"
+            - tapOn: "Confirm"
+            - tapOn:
+                id: "back-btn" 
+            - tapOn:
+                id: "back-btn" 
+            - tapOn:
+                id: "back-btn" 
+
+# 3.Final
+# scroll tìm text Final
+- scrollUntilVisible:
+    element: "Custom Tests (0)"
+    direction: DOWN
+- assertVisible: "Final Test"
+- tapOn: "Our final test is the ultimate gauge that assesses your readiness for the actual exam."
+- repeat:
+    while:
+        notVisible:
+            text: "Pass For The First Time With"
+    commands:
+        - runFlow: ../subflows/game_engine2.yaml
+        - assertVisible:
+            id: "submit-btn"
+        - tapOn:
+            id: "submit-btn"
+        - tapOn: "Confirm"
+        - assertVisible:
+            id: "tryAgain-btn"
+        - tapOn:
+            id: "tryAgain-btn"
+        - runFlow: ../subflows/game_engine2.yaml
+        - assertVisible:
+            id: "submit-btn"
+        - tapOn:
+            id: "submit-btn"
+        - tapOn: "Confirm"
+        - tapOn:
+            id: "back-btn"
+     
+- repeat:
+    while: 
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+        - tapOn:
+            id: "close-btn"
+
+
+
+
+# Custom
+- assertVisible: "Custom Tests.*"
+- tapOn:
+    id: "create-btn"
+- tapOn: "Start"
+- repeat:
+    while:
+        notVisible:
+            text: "Pass For The First Time With"
+    commands:
+        - runFlow: ../tests/closeBadges.yaml 
+        - runFlow: ../subflows/game_engine2.yaml
+        - assertVisible:
+            id: "submit-btn"
+        - tapOn:
+            id: "submit-btn"
+        - tapOn: "Confirm"
+        - runFlow: ../tests/closeBadges.yaml 
+        - assertVisible:
+            id: "newTest-btn"
+        - assertVisible:
+            id: "tryAgain-btn"
+        - tapOn:
+            id: "tryAgain-btn"
+        - runFlow: ../subflows/game_engine2.yaml
+        - assertVisible:
+            id: "submit-btn"
+        - tapOn:
+            id: "submit-btn"
+        - tapOn: "Confirm"
+        - tapOn:
+            id: "newTest-btn"
+        - tapOn: "Start"
+        - tapOn:
+            id: "back-btn"
+        - runFlow: ratting_app.yaml
+        
+- repeat:
+    while:
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+        - tapOn:
+            id: "close-btn"
+        - tapOn:
+            id: "back-btn"
+
+
+

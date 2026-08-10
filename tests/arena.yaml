@@ -1,0 +1,75 @@
+appId: ${appId}
+---
+- tapOn:
+    id: "home-arena-tab-btn"
+- assertVisible:
+    id: "start-btn"
+- tapOn:
+    id: "start-btn"
+- repeat:
+    while:
+        visible: 
+            text: "Next >>"
+    commands:
+        - tapOn: "Next >>"
+- repeat:
+    times: 5
+    commands:
+        - scrollUntilVisible:
+            element:
+                id: "answer-correct"
+                index: 0
+            direction: DOWN
+
+        - evalScript: ${output.hasMultiple = false}
+        - evalScript: ${output.requiredText = ""}
+        - evalScript: ${output.required = 1}
+        
+        - runFlow:
+            when:
+                visible:
+                    id: "hasMultiple-.*"
+            commands:
+                - copyTextFrom:
+                    text: "Selected [0-9]+/[0-9]+ answers"
+                - evalScript: ${output.hasMultiple = true}
+                - evalScript: ${output.requiredText = maestro.copiedText}
+
+        - runScript:
+            file: ../scripts/utils.js
+
+        # 3. Click số đáp án đúng theo required
+        - evalScript: ${output.i = 0}
+
+        - repeat:
+            while:
+                true: ${output.i < output.required}
+            commands:
+                - tapOn:
+                    id: "answer-correct"
+                    index: ${output.i}
+
+                - evalScript: ${output.i = output.i + 1}
+
+        - tapOn:
+            id: "next-btn"
+
+- tapOn:
+    id: "answer-incorrect"
+- assertVisible: "Game Over     "
+- assertVisible:
+    id: "playAgain-btn"
+- tapOn:
+    id: "playAgain-btn"
+- tapOn:
+    id: "start-btn"
+- tapOn:
+    id: "back-btn"
+- tapOn: "Confirm"
+- assertVisible: "Game Over     "
+- tapOn:
+    id: "back-btn"
+
+
+
+

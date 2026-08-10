@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    appId: ${APP_ID}
+    clearState: true
+- runFlow:
+    file: test_full.yaml
+    env:
+      APP_ID: ${APP_ID}

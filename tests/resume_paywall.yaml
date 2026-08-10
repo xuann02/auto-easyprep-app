@@ -1,0 +1,10 @@
+appId: ${appId}
+---
+- repeat:
+    while:
+        visible:
+            id: "resumePaywall-view"
+    commands:
+        - tapOn:
+            id: "close-btn"
+            optional: true

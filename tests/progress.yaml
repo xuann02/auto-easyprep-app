@@ -1,0 +1,67 @@
+appId: ${appId}
+---
+# Weak questions
+# check k có câu hỏi yếu nào
+- repeat:
+    while:
+        visible:
+            text: "Weak Questions\n0 Questions"
+    commands:
+        - tapOn: "Weak Questions\n0 Questions"
+        - assertVisible: "Focus Areas"
+
+#  check có câu hỏi yếu
+- repeat:
+    while:
+        notVisible:
+            text: "Weak Questions\n0 Questions"
+    commands:
+        - tapOn: "Weak Questions.*Questions"
+        - assertVisible:
+            id: "letReview-btn"
+        - tapOn:
+            id: "letReview-btn"
+
+        - repeat:
+            while:
+                notVisible:
+                    text: "Pass For The First Time With"
+            commands:
+                - assertVisible: "Start"
+                - assertVisible: "Cancel"   
+                - tapOn: "Start"
+                - tapOn:
+                    id: "answer-correct"
+                - assertVisible:
+                    id: "submit-btn"
+                - tapOn:
+                    id: "submit-btn"
+                - tapOn: "Confirm"
+                - tapOn:
+                    id: "back-btn"
+                - tapOn:
+                    id: "back-btn"
+
+        - repeat:
+            while:
+                visible:
+                    text: "Pass For The First Time With"
+            commands:
+                - tapOn:
+                    id: "close-btn"
+                - tapOn:
+                    id: back-btn
+
+
+# Saved questions
+# check k có câu nào đc save
+- repeat:
+    while:
+        visible:
+            text: "Saved Questions\n0 Questions"
+    commands:
+        - tapOn: "Saved Questions\n0 Questions"
+        - assertVisible: "Focus Areas"
+
+# check có câu hỏi được save
+
