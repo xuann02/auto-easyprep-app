@@ -67,7 +67,7 @@ appId: ${appId}
                       retryTapIfNoChange: true
                       
             - evalScript: ${output.current  = output.current + 1 }
-
+      - runFlow: ../tests/closeBadges.yaml 
       - tapOn:
           id: "next-btn"
-      - runFlow: ../tests/closeBadges.yaml 
+      # - runFlow: ../tests/closeBadges.yaml 

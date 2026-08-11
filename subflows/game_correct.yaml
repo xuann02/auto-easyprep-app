@@ -41,6 +41,6 @@ appId: ${appId}
                 index: ${output.i}
 
             - evalScript: ${output.i = output.i + 1}
-
+      - runFlow: ../tests/closeBadges.yaml 
       - tapOn:
           id: "continue-btn"

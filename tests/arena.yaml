@@ -69,7 +69,6 @@ appId: ${appId}
 - assertVisible: "Game Over     "
 - tapOn:
     id: "back-btn"
-
-
+- runFlow: ratting_app.yaml
 
 

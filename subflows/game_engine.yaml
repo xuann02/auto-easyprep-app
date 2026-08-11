@@ -67,7 +67,7 @@ appId: ${appId}
                       retryTapIfNoChange: true
                       
             - evalScript: ${output.current  = output.current + 1 }
-
+      
       - tapOn:
           id: "next-btn"
 

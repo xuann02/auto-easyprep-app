@@ -1,8 +1,11 @@
 appId: ${appId}
 ---
+- tapOn:
+    id: "home-progress-tab-btn"
 # Weak questions
 # check k có câu hỏi yếu nào
 - repeat:
+    times: 1
     while:
         visible:
             text: "Weak Questions\n0 Questions"
@@ -12,6 +15,7 @@ appId: ${appId}
 
 #  check có câu hỏi yếu
 - repeat:
+    times: 1
     while:
         notVisible:
             text: "Weak Questions\n0 Questions"
@@ -23,6 +27,7 @@ appId: ${appId}
             id: "letReview-btn"
 
         - repeat:
+            times: 1
             while:
                 notVisible:
                     text: "Pass For The First Time With"
@@ -37,6 +42,7 @@ appId: ${appId}
                 - tapOn:
                     id: "submit-btn"
                 - tapOn: "Confirm"
+                - runFlow: closeBadges.yaml
                 - tapOn:
                     id: "back-btn"
                 - tapOn:
@@ -56,6 +62,7 @@ appId: ${appId}
 # Saved questions
 # check k có câu nào đc save
 - repeat:
+    times: 1
     while:
         visible:
             text: "Saved Questions\n0 Questions"

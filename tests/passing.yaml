@@ -70,6 +70,7 @@ appId: ${appId}
         - tapOn:
             id: "improveSubtopic_0-btn"
         - repeat:
+            times: 1
             while:
                 notVisible:
                     text: "Pass For The First Time With"
@@ -77,6 +78,7 @@ appId: ${appId}
                 - tapOn:
                     id: "close-btn"
         - repeat:
+            times: 1
             while:
                 visible:
                     text: "Pass For The First Time With"

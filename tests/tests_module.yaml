@@ -41,19 +41,9 @@ appId: ${appId}
 # 1.2 Game 2
 - tapOn:
     id: "tryAgain-btn"
-- repeat:
-    while: 
-        visible:
-            text: "Pass For The First Time With"
-    commands:
-      - tapOn:
-          id: "close-btn"
-      - tapOn:
-          id: back-btn
-      - tapOn:
-          id: back-btn
 
 - repeat:
+      times: 1
       while: 
         notVisible:
             text: "Pass For The First Time With"
@@ -67,6 +57,18 @@ appId: ${appId}
         - tapOn:
             id: back-btn
 
+- repeat:
+    while: 
+        visible:
+            text: "Pass For The First Time With"
+    commands:
+      - tapOn:
+          id: "close-btn"
+      - tapOn:
+          id: back-btn
+
+
+
 
 # 2.Practice
 - assertVisible: "Practice Tests"
@@ -78,7 +80,7 @@ appId: ${appId}
             id: practice-topic-0
     commands:
         - tapOn:
-            id: practice-topic-item-0
+            id: practice-topic-0
 # vào màn practice 1 
 - tapOn:
     id: practice-topic-item-0
@@ -132,6 +134,7 @@ appId: ${appId}
                   id: back-btn
 
       - repeat:
+          times: 1
           while: 
             notVisible:
                 text: "Pass For The First Time With"
@@ -149,6 +152,14 @@ appId: ${appId}
             - tapOn:
                 id: "back-btn" 
 
+- repeat:
+    while: 
+        notVisible: 
+            text: "Final Test"
+    commands: 
+        - tapOn:
+            id: "back-btn"
+
 # 3.Final
 # scroll tìm text Final
 - scrollUntilVisible:
@@ -157,6 +168,7 @@ appId: ${appId}
 - assertVisible: "Final Test"
 - tapOn: "Our final test is the ultimate gauge that assesses your readiness for the actual exam."
 - repeat:
+    times: 1
     while:
         notVisible:
             text: "Pass For The First Time With"
@@ -179,6 +191,7 @@ appId: ${appId}
         - tapOn: "Confirm"
         - tapOn:
             id: "back-btn"
+        - runFlow: ratting_app.yaml
      
 - repeat:
     while: 
@@ -197,6 +210,7 @@ appId: ${appId}
     id: "create-btn"
 - tapOn: "Start"
 - repeat:
+    times: 1
     while:
         notVisible:
             text: "Pass For The First Time With"
