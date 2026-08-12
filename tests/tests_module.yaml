@@ -13,6 +13,7 @@ appId: ${appId}
 # back lại để check button Continue
 - tapOn:
     id: "back-btn"
+- runFlow: resume_paywall.yaml
 - assertVisible:
     id: "continue-btn"
 - tapOn:
@@ -163,7 +164,7 @@ appId: ${appId}
 # 3.Final
 # scroll tìm text Final
 - scrollUntilVisible:
-    element: "Custom Tests (0)"
+    element: "Custom Tests "
     direction: DOWN
 - assertVisible: "Final Test"
 - tapOn: "Our final test is the ultimate gauge that assesses your readiness for the actual exam."
@@ -205,7 +206,7 @@ appId: ${appId}
 
 
 # Custom
-- assertVisible: "Custom Tests.*"
+- assertVisible: "Custom Tests "
 - tapOn:
     id: "create-btn"
 - tapOn: "Start"

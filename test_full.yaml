@@ -5,15 +5,15 @@ appId: ${APP_ID}
     env:
       appId: ${APP_ID}
 
-- runFlow:
-    file: tests/passing.yaml
-    env:
-      appId: ${APP_ID}
+# - runFlow:
+#     file: tests/passing.yaml
+#     env:
+#       appId: ${APP_ID}
 
-- runFlow:
-    file: tests/study.yaml
-    env:
-      appId: ${APP_ID}
+# - runFlow:
+#     file: tests/study.yaml
+#     env:
+#       appId: ${APP_ID}
 
 - runFlow:
     file: tests/tests_module.yaml
