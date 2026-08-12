@@ -49,7 +49,11 @@ appId: ${appId}
 
 
 
-# 2.Study
+# 2.Study  
+- scrollUntilVisible:
+    element:
+      id: "topic_0"
+    direction: UP
 - tapOn:
     id: "topic_0"
 
