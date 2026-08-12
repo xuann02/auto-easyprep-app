@@ -31,7 +31,7 @@ appId: ${appId}
                     id: "hasMultiple-.*"
             commands:
                 - copyTextFrom:
-                    text: "Selected [0-9]+/[0-9]+ answers"
+                    text: "Chosen answers: [0-9]+/[0-9]"
                 - evalScript: ${output.hasMultiple = true}
                 - evalScript: ${output.requiredText = maestro.copiedText}
 
@@ -50,7 +50,7 @@ appId: ${appId}
                     index: ${output.i}
 
                 - evalScript: ${output.i = output.i + 1}
-
+        - runFlow: closeBadges.yaml
         - tapOn:
             id: "next-btn"
 

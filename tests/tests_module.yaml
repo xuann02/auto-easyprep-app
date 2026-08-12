@@ -117,22 +117,13 @@ appId: ${appId}
 # vào màn practice 2 để check limit
 # k phải app nào cũng có practice 2
 - repeat:
+    times: 1
     while: 
         visible:       
             id: practice-topic-item-1
     commands:
       - tapOn:
           id: practice-topic-item-1
-      # vào màn game
-      - repeat:
-          while: 
-            visible:
-                text: "Pass For The First Time With"
-          commands:
-              - tapOn:
-                  id: "close-btn"
-              - tapOn:
-                  id: back-btn
 
       - repeat:
           times: 1
@@ -152,6 +143,20 @@ appId: ${appId}
                 id: "back-btn" 
             - tapOn:
                 id: "back-btn" 
+
+      # vào màn game
+      - repeat:
+          times: 1
+          while: 
+            visible:
+                text: "Pass For The First Time With"
+          commands:
+              - tapOn:
+                  id: "close-btn"
+              - tapOn:
+                  id: back-btn
+
+      
 
 - repeat:
     while: 
