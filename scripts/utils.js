@@ -4,7 +4,8 @@ var hasMultiple = output.hasMultiple || false;
 var requiredText = output.requiredText || "";
 
 if (hasMultiple && requiredText) {
-  var match = requiredText.match(/Selected\s+(\d+)\/(\d+)\s+answers/);
+  // var match = requiredText.match(/Selected\s+(\d+)\/(\d+)\s+answers/);
+  var match = requiredText.match(/Chosen answers:?\s*(\d+)\s*(?:of|\/)\s*(\d+)/);
   if (match) {
     required = parseInt(match[2]);
   }

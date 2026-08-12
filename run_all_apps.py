@@ -20,23 +20,14 @@ DISCORD_WEBHOOK_URL = os.environ.get(
 
 # 3. Cấu hình cho máy ANDROID
 ANDROID_APP_IDS = [
-"com.sima.cast"
+"com.sima.cast",
+#"com.sima.cen",
+#"com.sima.nmls"
 ]
 ANDROID_DEVICE_ID = "emulator-5554"  # Device ID máy ảo hoặc máy thật Android (để trống nếu chỉ có 1 thiết bị kết nối)
 
 # 4. Cấu hình cho máy IOS
 IOS_APP_IDS = [
-#"com.easypass.ccna"
-#"com.easypass.asvab"
-#"com.edupass.accuplacertest"
-#"com.edupass.cna",
-#"com.edupass.part107"
-#"com.edupass.teas"
-#"com.edupass.pmp"
-"com.edupass.comptianetworkplus"
-#"com.edupass.ged"
-#   "com.edupass.comptiasecurityplus" # Điền các Bundle ID của iOS tại đây
-#    "com.easypass.app.pro.ios",
 #    "com.easypass.app.lite.ios"
 ]
 IOS_DEVICE_ID = "E531A99B-7878-4A73-B28C-3865FE226FE1"  # "Booted" đại diện cho Simulator iOS đang mở, hoặc điền UUID của Simulator/Thiết bị thật
