@@ -8,51 +8,51 @@ appId: ${appId}
     id: "start-btn"
 - repeat:
     while:
-        visible: 
-            text: "Next >>"
+      visible:
+        text: "Next >>"
     commands:
-        - tapOn: "Next >>"
+      - tapOn: "Next >>"
 - repeat:
     times: 5
     commands:
-        - scrollUntilVisible:
-            element:
+      - scrollUntilVisible:
+          element:
+            id: "answer-correct"
+            index: 0
+          direction: DOWN
+
+      - evalScript: ${output.hasMultiple = false}
+      - evalScript: ${output.requiredText = ""}
+      - evalScript: ${output.required = 1}
+
+      - runFlow:
+          when:
+            visible:
+              id: "hasMultiple-.*"
+          commands:
+            - copyTextFrom:
+                text: ".*Chosen answers: [0-9]+/[0-9]"
+            - evalScript: ${output.hasMultiple = true}
+            - evalScript: ${output.requiredText = maestro.copiedText}
+
+      - runScript:
+          file: ../scripts/utils.js
+
+      # 3. Click số đáp án đúng theo required
+      - evalScript: ${output.i = 0}
+
+      - repeat:
+          while:
+            true: ${output.i < output.required}
+          commands:
+            - tapOn:
                 id: "answer-correct"
-                index: 0
-            direction: DOWN
-
-        - evalScript: ${output.hasMultiple = false}
-        - evalScript: ${output.requiredText = ""}
-        - evalScript: ${output.required = 1}
-        
-        - runFlow:
-            when:
-                visible:
-                    id: "hasMultiple-.*"
-            commands:
-                - copyTextFrom:
-                    text: "Chosen answers: [0-9]+/[0-9]"
-                - evalScript: ${output.hasMultiple = true}
-                - evalScript: ${output.requiredText = maestro.copiedText}
-
-        - runScript:
-            file: ../scripts/utils.js
-
-        # 3. Click số đáp án đúng theo required
-        - evalScript: ${output.i = 0}
-
-        - repeat:
-            while:
-                true: ${output.i < output.required}
-            commands:
-                - tapOn:
-                    id: "answer-correct"
-                    index: ${output.i}
-
-                - evalScript: ${output.i = output.i + 1}
-        - runFlow: closeBadges.yaml
-        - tapOn:
-            id: "next-btn"
+                index: ${output.i}
+                
+            - evalScript: ${output.i = output.i + 1}
+      - runFlow: closeBadges.yaml
+      - tapOn:
+          id: "next-btn"
 
 - tapOn:
     id: "answer-incorrect"
@@ -70,5 +70,3 @@ appId: ${appId}
 - tapOn:
     id: "back-btn"
 - runFlow: ratting_app.yaml
-
-

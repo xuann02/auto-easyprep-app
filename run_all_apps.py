@@ -20,9 +20,7 @@ DISCORD_WEBHOOK_URL = os.environ.get(
 
 # 3. Cấu hình cho máy ANDROID
 ANDROID_APP_IDS = [
-"com.sima.cast",
-#"com.sima.cen",
-#"com.sima.nmls"
+#"com.sima.cast",
 ]
 ANDROID_DEVICE_ID = "emulator-5554"  # Device ID máy ảo hoặc máy thật Android (để trống nếu chỉ có 1 thiết bị kết nối)
 
@@ -30,7 +28,7 @@ ANDROID_DEVICE_ID = "emulator-5554"  # Device ID máy ảo hoặc máy thật An
 IOS_APP_IDS = [
 #    "com.easypass.app.lite.ios"
 ]
-IOS_DEVICE_ID = "E531A99B-7878-4A73-B28C-3865FE226FE1"  # "Booted" đại diện cho Simulator iOS đang mở, hoặc điền UUID của Simulator/Thiết bị thật
+IOS_DEVICE_ID = "5D121427-7C9E-453E-A545-99AF35889CC2"  # "Booted" đại diện cho Simulator iOS đang mở, hoặc điền UUID của Simulator/Thiết bị thật
 
 # 5. File kịch bản Maestro chính
 YAML_FILE = "run_once.yaml"
